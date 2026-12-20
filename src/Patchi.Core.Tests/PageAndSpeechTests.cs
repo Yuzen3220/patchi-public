@@ -97,11 +97,12 @@ public class PageAndSpeechTests
     }
 
     [Fact]
-    public void Extension_rules_copy_matches_source()
+    public void Rules_copies_match_source()
     {
         var root = FindRepoRoot();
-        Assert.Equal(File.ReadAllText(Path.Combine(root, "rules", "rules.json")),
-                     File.ReadAllText(Path.Combine(root, "extension", "rules.json")));
+        var source = File.ReadAllText(Path.Combine(root, "rules", "rules.json"));
+        Assert.Equal(source, File.ReadAllText(Path.Combine(root, "extension", "rules.json")));
+        Assert.Equal(source, File.ReadAllText(Path.Combine(root, "app", "data", "rules.json")));
     }
 
     private static string FindRepoRoot()

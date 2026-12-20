@@ -13,7 +13,8 @@
 | `src/Patchi.Core` | **판정 코어**: 파일·URL·페이지·클립보드 규칙, 3단계 판정, 캐릭터 말투, 비상 매뉴얼 5종 | C# (.NET 10) | ✅ 단위 테스트 60개 |
 | `src/Patchi.Watcher` | **백그라운드 감시**: 다운로드·바탕화면·카카오톡 받은 파일 폴더 감시, 출처 표시·서명·Defender 검사, Defender 이벤트·자동 실행·새 확장 감시 | C# 콘솔 | ⚠️ 폴더 감시만 Linux에서 확인, Windows 기능은 미검증 |
 | `extension/` | **브라우저 확장**: 위험 다운로드 일시정지, 사칭 로그인 페이지 경고, 가짜 인증 화면(클립보드 명령어) 차단 | JS, Manifest V3 | ✅ 단위 테스트 10개 + 실제 Chromium 테스트 |
-| `app/` | **캐릭터 앱**: 투명·테두리 없는·항상 위 창, 캐릭터 2종, 채팅 링크 검사, 파일 끌어다 놓기, 감시 알림 반응, 비상 매뉴얼 | Godot 4.8 + C# | ⚠️ 컴파일만 확인, 화면 실행은 미검증 |
+| `app/` | **캐릭터 앱**: 투명·테두리 없는·항상 위 창, 캐릭터 2종, 채팅으로 링크·파일 이름·명령어 검사, 파일 끌어다 놓기, 감시 알림 반응, 비상 매뉴얼 | Godot 4.8 + GDScript | ✅ GDScript 테스트 59개, 웹 버전은 Chromium에서 확인 · PC 투명 창은 미검증 |
+| `play/` | 캐릭터 앱의 **웹 버전** (Godot 웹 내보내기 결과물, 단일 스레드) | Godot Web | GitHub Pages `/play/`에서 실행 |
 
 중계 서버(평판 조회, 의심 URL 대신 열기)와 LLM 대화는 아직 없습니다. 지금은 모든 판정을 PC 안에서 하고, 아무것도 서버로 보내지 않습니다.
 
@@ -26,18 +27,21 @@
 
 ## 실행
 
-필요한 것: [.NET 10 SDK](https://dotnet.microsoft.com/download), [Godot 4.8 .NET 버전](https://godotengine.org/download), Chrome·Edge·웨일 중 하나, Node.js(테스트용)
+필요한 것: [.NET 10 SDK](https://dotnet.microsoft.com/download) (판정 코어·감시 프로그램), [Godot 4.8](https://godotengine.org/download) (캐릭터 앱, .NET 버전 필요 없음), Chrome·Edge·웨일 중 하나, Node.js(테스트용)
 
 ```bash
 # 전체 빌드와 테스트
 dotnet build
 dotnet test
 cd extension && npm test
+godot --headless --path app -s res://tests/run_tests.gd
 ```
 
-**캐릭터 앱**: Godot 4.8 (.NET)로 `app/project.godot`를 열고 실행(F5)합니다.
+**캐릭터 앱 (웹)**: GitHub Pages의 `/play/`에서 바로 실행됩니다. 파일 끌어다 놓기와 감시 알림은 PC 버전에서만 됩니다.
+
+**캐릭터 앱 (PC)**: Godot 4.8로 `app/project.godot`를 열고 실행(F5)합니다.
 - 캐릭터를 끌면 창이 움직이고, 클릭하면 반응합니다
-- 채팅 칸에 링크를 붙여 넣으면 검사합니다 (예: `http://naver-login.xyz`)
+- 채팅 칸에 링크·파일 이름·명령어를 넣으면 검사합니다 (예: `http://naver-login.xyz`, `청첩장.pdf.lnk`)
 - 파일을 창에 끌어다 놓으면 분석합니다
 - "비상!" 버튼으로 매뉴얼 5종을 진행합니다
 
@@ -48,6 +52,12 @@ dotnet run --project src/Patchi.Watcher
 ```
 
 파일 하나만 검사하려면 `--scan <파일>`, 감시할 폴더를 직접 고르려면 폴더 경로를 인자로 줍니다. 알림은 `%LOCALAPPDATA%\Patchi\alerts.jsonl`에 쓰이고, 캐릭터 앱이 2초마다 읽어 반응합니다.
+
+**웹 버전 다시 만들기**: Godot 에디터에서 프로젝트 → 내보내기 → Web, 또는
+
+```bash
+godot --headless --path app --export-release "Web" ../play/index.html
+```
 
 **브라우저 확장**: `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension` 폴더를 선택합니다.
 
@@ -73,6 +83,8 @@ dotnet run --project src/Patchi.Watcher
 - **Defender**: `MpCmdRun` 파일 검사와 이벤트 로그 읽기가 일반 사용자 권한으로 되는지 Windows에서 확인해야 합니다
 - **브랜드 목록**은 13개뿐이고, 등록 가능한 도메인 계산은 간이 구현입니다 (Public Suffix List 미사용)
 - **캐릭터**는 그림 대신 도형으로 그렸습니다 (그림체 미정). 이름 "패치", "코코"도 가칭입니다
+- **판정 로직이 세 곳에 있습니다**: C#(`src/Patchi.Core`, 감시 프로그램용), JavaScript(`extension/lib/analyze.js`), GDScript(`app/scripts/analyzer.gd`, 캐릭터 앱용). 규칙 데이터(`rules.json`)는 같은 파일을 복사해 쓰고 테스트로 같은지 확인하지만, 판정 코드를 고칠 때는 세 곳을 함께 고쳐야 합니다
+- **글꼴**: 웹에는 시스템 한글 글꼴이 없어서 나눔고딕(SIL OFL, `app/fonts/OFL.txt`)을 함께 넣었습니다
 - **채팅**은 규칙 기반입니다. LLM은 나중에 일상 대화와 설명에만 붙이고, 판정에는 쓰지 않습니다
 
 ## 다음 단계 (기획서 구현 순서 기준)

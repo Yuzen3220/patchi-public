@@ -47,6 +47,8 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-o
 .chip{font:14px "Noto Sans KR",sans-serif;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
 .chip:hover{background:rgba(255,255,255,.22)}
 .note{font-size:13px;color:#aab3c8;margin-top:10px}
+.play{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+.play:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
 .c{background:var(--card);border-radius:16px;padding:20px}
 .c h3{margin:0 0 6px;font-size:19px}
@@ -78,6 +80,7 @@ footer{background:var(--deep);color:#aab3c8;font-size:14px}
   <div class="in">
     <b><img src="app/icon.svg" alt="">패치</b>
     <a href="#try">검사해 보기</a>
+    <a href="play/">캐릭터 앱 실행</a>
     <a href="#how">어떻게 지켜 주나</a>
     <a href="#status">개발 현황</a>
     <a href="#run">설치·실행</a>
@@ -96,6 +99,7 @@ footer{background:var(--deep);color:#aab3c8;font-size:14px}
         <button type="submit">검사</button>
       </form>
       <div class="chips" id="ex"></div>
+      <p style="margin-top:18px"><a class="play" href="play/">Godot 캐릭터 앱을 웹에서 실행</a></p>
       <p class="note">검사는 이 브라우저 안에서만 합니다. 입력한 내용은 어디로도 보내지 않습니다. 결과가 "확인된 문제 없음"이어도 100% 안전하다는 뜻은 아닙니다.</p>
     </div>
     <div class="stage">
@@ -132,7 +136,7 @@ footer{background:var(--deep);color:#aab3c8;font-size:14px}
     <div class="grid">
       <div class="c"><h3>브라우저 확장</h3><p>다운로드 일시정지, 사칭 로그인 페이지 경고, "Win+R 누르고 붙여넣기" 공격 차단</p></div>
       <div class="c"><h3>백그라운드 감시</h3><p>다운로드·바탕화면·카카오톡 받은 파일 폴더, Defender 탐지, 자동 실행 항목, 새 확장</p></div>
-      <div class="c"><h3>캐릭터 앱</h3><p>바탕화면 위 캐릭터. 링크를 붙여 넣거나 파일을 끌어다 놓으면 검사해서 말해 줌</p></div>
+      <div class="c"><h3>캐릭터 앱</h3><p>바탕화면 위 캐릭터 (Godot). 링크·파일 이름을 넣거나 파일을 끌어다 놓으면 검사해서 말해 줌. <a href="play/">웹에서 실행</a></p></div>
       <div class="c"><h3>판정 코어</h3><p>파일·주소·페이지 규칙으로 위험 / 주의 / 확인된 문제 없음 / 처음 보는 파일을 판정</p></div>
     </div>
   </div>
@@ -148,7 +152,7 @@ footer{background:var(--deep);color:#aab3c8;font-size:14px}
           <tr><td>판정 코어</td><td>C# (.NET 10)</td><td><span class="st v-NoKnownIssue">단위 테스트 60개 통과</span></td></tr>
           <tr><td>브라우저 확장</td><td>JavaScript, Manifest V3</td><td><span class="st v-NoKnownIssue">실제 Chromium에서 확인</span></td></tr>
           <tr><td>백그라운드 감시</td><td>C# 콘솔</td><td><span class="st v-Caution">Windows 기능 미검증</span></td></tr>
-          <tr><td>캐릭터 앱</td><td>Godot 4.8 + C#</td><td><span class="st v-Caution">컴파일만 확인</span></td></tr>
+          <tr><td>캐릭터 앱</td><td>Godot 4.8 + GDScript</td><td><span class="st v-NoKnownIssue">테스트 59개 통과 · 웹에서 실행</span></td></tr>
           <tr><td>중계 서버, AI 대화</td><td>서버리스, LLM API</td><td><span class="st v-Danger">아직 없음</span></td></tr>
         </tbody>
       </table>
@@ -161,7 +165,7 @@ footer{background:var(--deep);color:#aab3c8;font-size:14px}
     <h2>설치·실행</h2>
     <ol>
       <li><b>브라우저 확장:</b> 레포를 내려받고 <code>chrome://extensions</code>에서 개발자 모드를 켠 뒤 "압축해제된 확장 프로그램 로드"로 <code>extension</code> 폴더를 고릅니다.</li>
-      <li><b>캐릭터 앱:</b> Godot 4.8 .NET 버전으로 <code>app/project.godot</code>을 열고 F5로 실행합니다.</li>
+      <li><b>캐릭터 앱:</b> 바로 써 보려면 <a href="play/">웹 버전</a>을 여세요. PC용(투명 창, 파일 끌어다 놓기)은 Godot 4.8로 <code>app/project.godot</code>을 열고 F5로 실행합니다. .NET 버전은 필요 없습니다.</li>
       <li><b>백그라운드 감시 (Windows):</b> .NET 10 SDK를 설치하고 실행합니다.</li>
     </ol>
     <pre>dotnet run --project src/Patchi.Watcher</pre>
