@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "패치 가드 (프로토타입)",
+  "version": "0.1.0",
+  "description": "수상한 다운로드, 사칭 로그인 페이지, 가짜 인증 화면을 캐릭터가 알려 줍니다. 모든 판정은 PC 안에서 하고 방문 주소를 서버로 보내지 않습니다.",
+  "permissions": ["downloads", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["clipboard-guard.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "128": "icon128.png" }
+}

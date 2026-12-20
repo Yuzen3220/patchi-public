@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Patchi.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 확장 프로그램과 같은 규칙 파일을 쓴다. extension/rules.json 은 이 파일의 복사본이다. -->
+    <EmbeddedResource Include="../../rules/rules.json" LogicalName="Patchi.Core.rules.json" />
+  </ItemGroup>
+</Project>

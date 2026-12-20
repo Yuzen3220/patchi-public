@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "executableExtensions": [
+    ".exe",
+    ".scr",
+    ".bat",
+    ".cmd",
+    ".com",
+    ".pif",
+    ".js",
+    ".jse",
+    ".msi",
+    ".cpl",
+    ".dll"
+  ],
+  "riskyExtensions": [
+    ".lnk",
+    ".iso",
+    ".img",
+    ".vhd",
+    ".vhdx",
+    ".hta",
+    ".ps1",
+    ".vbs",
+    ".vbe",
+    ".wsf",
+    ".wsh",
+    ".chm",
+    ".jar",
+    ".msix",
+    ".appx",
+    ".reg",
+    ".url"
+  ],
+  "archiveExtensions": [
+    ".zip",
+    ".rar",
+    ".7z",
+    ".alz",
+    ".egg"
+  ],
+  "decoyExtensions": [
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".hwp",
+    ".hwpx",
+    ".txt",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".mp4",
+    ".mp3"
+  ],
+  "shorteners": [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "me2.do",
+    "han.gl",
+    "vo.la",
+    "url.kr",
+    "is.gd",
+    "buly.kr",
+    "t.ly",
+    "rb.gy",
+    "cutt.ly",
+    "shorturl.at",
+    "ow.ly",
+    "tiny.cc"
+  ],
+  "suspiciousTlds": [
+    "zip",
+    "mov",
+    "top",
+    "xyz",
+    "icu",
+    "click",
+    "link",
+    "cfd",
+    "sbs",
+    "rest",
+    "quest",
+    "buzz",
+    "monster"
+  ],
+  "multiPartSuffixes": [
+    "co.kr",
+    "or.kr",
+    "go.kr",
+    "ac.kr",
+    "ne.kr",
+    "re.kr",
+    "pe.kr",
+    "co.uk",
+    "org.uk",
+    "ac.uk",
+    "com.au",
+    "co.jp",
+    "ne.jp",
+    "com.cn",
+    "com.tw",
+    "com.br"
+  ],
+  "brands": [
+    {
+      "id": "naver",
+      "name": "네이버",
+      "keywords": [
+        "네이버",
+        "naver"
+      ],
+      "domains": [
+        "naver.com",
+        "naver.net",
+        "navercorp.com",
+        "pstatic.net"
+      ],
+      "lookalikeTargets": [
+        "naver"
+      ]
+    },
+    {
+      "id": "kakao",
+      "name": "카카오",
+      "keywords": [
+        "카카오",
+        "kakao",
+        "daum"
+      ],
+      "domains": [
+        "kakao.com",
+        "daum.net",
+        "kakaocorp.com",
+        "kakaocdn.net"
+      ],
+      "lookalikeTargets": [
+        "kakao",
+        "kakaotalk"
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "keywords": [
+        "google",
+        "구글",
+        "gmail"
+      ],
+      "domains": [
+        "google.com",
+        "google.co.kr",
+        "gmail.com",
+        "youtube.com",
+        "googleusercontent.com",
+        "gstatic.com",
+        "googleapis.com"
+      ],
+      "lookalikeTargets": [
+        "google",
+        "gmail",
+        "youtube"
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "keywords": [
+        "steam",
+        "스팀"
+      ],
+      "domains": [
+        "steampowered.com",
+        "steamcommunity.com",
+        "steamstatic.com"
+      ],
+      "lookalikeTargets": [
+        "steampowered",
+        "steamcommunity"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "keywords": [
+        "microsoft",
+        "outlook",
+        "마이크로소프트"
+      ],
+      "domains": [
+        "microsoft.com",
+        "live.com",
+        "microsoftonline.com",
+        "office.com",
+        "outlook.com",
+        "msn.com",
+        "bing.com"
+      ],
+      "lookalikeTargets": [
+        "microsoft",
+        "microsoftonline"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "keywords": [
+        "apple id",
+        "icloud",
+        "애플"
+      ],
+      "domains": [
+        "apple.com",
+        "icloud.com"
+      ],
+      "lookalikeTargets": [
+        "apple",
+        "icloud"
+      ]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "keywords": [
+        "instagram",
+        "인스타그램"
+      ],
+      "domains": [
+        "instagram.com"
+      ],
+      "lookalikeTargets": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "keywords": [
+        "facebook",
+        "페이스북"
+      ],
+      "domains": [
+        "facebook.com"
+      ],
+      "lookalikeTargets": [
+        "facebook"
+      ]
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "keywords": [
+        "discord",
+        "디스코드"
+      ],
+      "domains": [
+        "discord.com",
+        "discord.gg",
+        "discordapp.com"
+      ],
+      "lookalikeTargets": [
+        "discord",
+        "discordapp"
+      ]
+    },
+    {
+      "id": "coupang",
+      "name": "쿠팡",
+      "keywords": [
+        "쿠팡",
+        "coupang"
+      ],
+      "domains": [
+        "coupang.com"
+      ],
+      "lookalikeTargets": [
+        "coupang"
+      ]
+    },
+    {
+      "id": "toss",
+      "name": "토스",
+      "keywords": [
+        "토스뱅크",
+        "toss bank"
+      ],
+      "domains": [
+        "toss.im",
+        "tossbank.com"
+      ],
+      "lookalikeTargets": [
+        "tossbank"
+      ]
+    },
+    {
+      "id": "cj",
+      "name": "CJ대한통운",
+      "keywords": [
+        "cj대한통운",
+        "대한통운"
+      ],
+      "domains": [
+        "cjlogistics.com"
+      ],
+      "lookalikeTargets": [
+        "cjlogistics"
+      ]
+    },
+    {
+      "id": "koreapost",
+      "name": "우체국",
+      "keywords": [
+        "우체국",
+        "epost"
+      ],
+      "domains": [
+        "epost.go.kr",
+        "koreapost.go.kr"
+      ],
+      "lookalikeTargets": [
+        "epost",
+        "koreapost"
+      ]
+    }
+  ],
+  "clipboardCommandPatterns": [
+    "powershell",
+    "\\bpwsh\\b",
+    "mshta",
+    "cmd(\\.exe)?\\s+/[ck]\\b",
+    "rundll32",
+    "regsvr32",
+    "certutil",
+    "bitsadmin",
+    "\\biex\\b",
+    "invoke-expression",
+    "invoke-webrequest",
+    "\\biwr\\b",
+    "frombase64string",
+    "\\s-e(nc|ncodedcommand)?\\s+[a-z0-9+/=]{20,}",
+    "start-process",
+    "\\b[wc]script\\b",
+    "msiexec\\s.*https?:",
+    "curl\\s.*\\|\\s*(sh|bash|cmd|powershell)"
+  ]
+}

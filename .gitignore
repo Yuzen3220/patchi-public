@@ -1,0 +1,21 @@
+# Godot
+.godot/
+/android/
+*.translation
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Godot 에디터가 app/ 안에 만드는 솔루션 (루트 Patchi.sln 을 쓴다)
+app/Patchi.sln
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
